@@ -3,7 +3,7 @@ type: infrastructure
 status: decided
 tags: [techstack, infrastructure]
 ---
-# Headlamp
+# Headlamp - Kubernetes UI
 
 > **FreeDS infrastructure** · Decided
 
@@ -11,7 +11,7 @@ tags: [techstack, infrastructure]
 A web UI for Kubernetes clusters: browse workloads, logs, events, configuration and resources.
 
 ## Role in FreeDS
-Runs in the cluster and is reachable through [[Traefik]]. Shows what is running and why something fails.
+Runs in the cluster and is reachable through [[Traefik - Ingress]]. Shows what is running and why something fails.
 
 ## Rationale
 - Makes the cluster visible to users who are learning data tools rather than Kubernetes.
@@ -27,7 +27,7 @@ Planned values; verified when the component is implemented.
 |---|---|
 | Namespace | `headlamp` |
 | Container port | 4466 |
-| Host access | [http://headlamp.localhost](http://headlamp.localhost) via [[Traefik]] |
+| Host access | [http://headlamp.localhost](http://headlamp.localhost) via [[Traefik - Ingress]] |
 
 ## Links
 - https://headlamp.dev

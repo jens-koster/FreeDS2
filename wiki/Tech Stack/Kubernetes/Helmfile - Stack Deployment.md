@@ -3,12 +3,12 @@ type: infrastructure
 status: decided
 tags: [techstack, infrastructure]
 ---
-# Helmfile
+# Helmfile - Stack Deployment
 
 > **FreeDS infrastructure** · Decided
 
 ## What it is
-A declarative file describing a set of [[Helm]] releases, their values and their order. One command installs or updates all of them.
+A declarative file describing a set of [[Helm - Package Manager]] releases, their values and their order. One command installs or updates all of them.
 
 ## Role in FreeDS
 - Defines every component as a release.

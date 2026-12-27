@@ -3,7 +3,7 @@ type: plugin
 status: decided
 tags: [techstack, plugin]
 ---
-# Airflow
+# Airflow - Orchestration
 
 > **Plugin** · Decided
 
@@ -11,7 +11,7 @@ tags: [techstack, plugin]
 Apache Airflow is a workflow orchestrator: pipelines are written as Python DAGs and run on a schedule.
 
 ## Role in FreeDS
-- Orchestrates lab pipelines, e.g. running [[Jupyter]] notebooks and [[Spark]] jobs.
+- Orchestrates lab pipelines, e.g. running [[Jupyter - Notebooks]] notebooks and [[Spark]] jobs.
 - Installed with the official Apache Airflow Helm chart, using the KubernetesExecutor: each task runs as its own pod.
 - Metadata database on [[PostgreSQL (CloudNativePG)|PostgreSQL]].
 
@@ -30,10 +30,10 @@ Planned values; verified when the component is implemented.
 |---|---|
 | Namespace | `airflow` |
 | Container port | 8080 (API server / UI) |
-| Host access | [http://airflow.localhost](http://airflow.localhost) via [[Traefik]] |
+| Host access | [http://airflow.localhost](http://airflow.localhost) via [[Traefik - Ingress]] |
 | Executor | KubernetesExecutor |
 | Metadata DB | [[PostgreSQL (CloudNativePG)\|PostgreSQL]] |
-| Credentials | Admin user in [[OpenBao]] at `freeds/airflow/` |
+| Credentials | Admin user in [[OpenBao - Vault]] at `freeds/airflow/` |
 
 ## Links
 - https://airflow.apache.org

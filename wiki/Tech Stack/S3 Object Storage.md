@@ -12,7 +12,7 @@ Object storage with an S3-compatible API: files (objects) in buckets, accessed o
 
 ## Role in FreeDS
 - Shared data between services: source files, Delta tables, notebooks.
-- Per-plugin buckets and users, with keys stored in [[OpenBao]].
+- Per-plugin buckets and users, with keys stored in [[OpenBao - Vault]].
 
 ## Rationale
 - **Learning goal.** S3 is the standard storage layer of modern data platforms.
@@ -34,10 +34,10 @@ Planned values; verified when the component is implemented.
 | Setting | Value |
 |---|---|
 | Namespace | `s3` |
-| S3 API from host | [http://s3-api.localhost](http://s3-api.localhost) via [[Traefik]] |
+| S3 API from host | [http://s3-api.localhost](http://s3-api.localhost) via [[Traefik - Ingress]] |
 | S3 API in cluster | `http://<service>.s3.svc.cluster.local:<port>` |
 | Container ports | MinIO: 9000 API, 9001 console · Garage: 3900 API, 3903 admin · SeaweedFS: 8333 API |
-| Credentials | Per-plugin keys in [[OpenBao]] at `freeds/<plugin>/` |
+| Credentials | Per-plugin keys in [[OpenBao - Vault]] at `freeds/<plugin>/` |
 | Storage | Persistent volume |
 
 ## Links

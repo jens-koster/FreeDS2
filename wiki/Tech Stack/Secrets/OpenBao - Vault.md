@@ -3,7 +3,7 @@ type: infrastructure
 status: decided
 tags: [techstack, infrastructure]
 ---
-# OpenBao
+# OpenBao - Vault
 
 > **FreeDS infrastructure** · Decided
 
@@ -14,7 +14,7 @@ An open-source secrets manager, a community fork of HashiCorp Vault under the Li
 - Source of truth for all secrets: admin passwords, plugin users, S3 keys.
 - One path and policy per plugin (`freeds/<plugin>/...`).
 - Services authenticate with OpenBao's Kubernetes auth method.
-- [[External Secrets Operator]] delivers secrets to services.
+- [[External Secrets Operator - Secret Sync]] delivers secrets to services.
 
 ## Rationale
 - **Learning goal.** Working with a vault is part of what FreeDS teaches.
@@ -42,7 +42,7 @@ Planned values; verified when the component is implemented.
 |---|---|
 | Namespace | `openbao` |
 | Container port | 8200 (API and UI) |
-| Host access | [http://openbao.localhost](http://openbao.localhost) via [[Traefik]] |
+| Host access | [http://openbao.localhost](http://openbao.localhost) via [[Traefik - Ingress]] |
 | Storage | Raft, on a persistent volume |
 | Unseal | Auto-unseal, key file on the same volume |
 | Auth for services | Kubernetes auth method |

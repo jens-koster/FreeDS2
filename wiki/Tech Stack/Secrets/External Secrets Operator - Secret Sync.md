@@ -3,7 +3,7 @@ type: infrastructure
 status: decided
 tags: [techstack, infrastructure]
 ---
-# External Secrets Operator
+# External Secrets Operator - Secret Sync
 
 > **FreeDS infrastructure** · Decided
 
@@ -11,7 +11,7 @@ tags: [techstack, infrastructure]
 A Kubernetes operator that copies secrets from an external store (OpenBao, Vault, cloud secret managers) into Kubernetes Secrets, and keeps them in sync.
 
 ## Role in FreeDS
-- Syncs secrets from [[OpenBao]] into Kubernetes Secrets that services read as environment variables.
+- Syncs secrets from [[OpenBao - Vault]] into Kubernetes Secrets that services read as environment variables.
 - Generates passwords and pushes them to OpenBao, replacing FreeDS1's custom account provisioning.
 
 ## Rationale
@@ -28,7 +28,7 @@ Planned values; verified when the component is implemented.
 | Setting | Value |
 |---|---|
 | Namespace | `external-secrets` |
-| Secret store | Cluster-wide store pointing at [[OpenBao]] |
+| Secret store | Cluster-wide store pointing at [[OpenBao - Vault]] |
 | Output | Kubernetes Secrets in each plugin's namespace |
 | Password generation | Password generator, pushed to OpenBao |
 

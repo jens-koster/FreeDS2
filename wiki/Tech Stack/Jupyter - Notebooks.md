@@ -3,7 +3,7 @@ type: plugin
 status: decided
 tags: [techstack, plugin]
 ---
-# Jupyter
+# Jupyter - Notebooks
 
 > **Plugin** · Decided
 
@@ -13,7 +13,7 @@ A notebook server: interactive documents mixing code, output and text.
 ## Role in FreeDS
 - Notebook server for working with [[Spark]]; VS Code can connect to it as a remote kernel.
 - Built on the same image as Spark, so the notebook runs with exactly the cluster's Spark, Java and Python versions.
-- Notebook runner (papermill) for running parameterised notebooks from [[Airflow]], with input and output notebooks on S3.
+- Notebook runner (papermill) for running parameterised notebooks from [[Airflow - Orchestration]], with input and output notebooks on S3.
 
 ## Rationale
 - Carried over from FreeDS1.
@@ -31,7 +31,7 @@ Planned values; verified when the component is implemented.
 |---|---|
 | Namespace | `jupyter` |
 | Container port | 8888 |
-| Host access | [http://jupyter.localhost](http://jupyter.localhost) via [[Traefik]]; also usable as a remote kernel from VS Code |
+| Host access | [http://jupyter.localhost](http://jupyter.localhost) via [[Traefik - Ingress]]; also usable as a remote kernel from VS Code |
 | Image | Custom FreeDS image, shared with [[Spark]] |
 | Notebooks for runner | On [[S3 Object Storage\|S3]] |
 

@@ -32,7 +32,7 @@ Planned values; verified when the component is implemented.
 | Mode | KRaft |
 | In cluster | `<cluster>-kafka-bootstrap.kafka.svc.cluster.local:9092` |
 | Host access | `localhost:9092` (external listener) |
-| Credentials | Kafka users in [[OpenBao]] at `freeds/<plugin>/` |
+| Credentials | Kafka users in [[OpenBao - Vault]] at `freeds/<plugin>/` |
 | Storage | Persistent volumes |
 
 ## Links

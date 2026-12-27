@@ -11,7 +11,7 @@ tags: [techstack, plugin, open]
 A web UI for browsing Kafka topics, messages and consumer groups.
 
 ## Role in FreeDS
-Gives a view into [[Kafka (Strimzi)|Kafka]], reachable through [[Traefik]].
+Gives a view into [[Kafka (Strimzi)|Kafka]], reachable through [[Traefik - Ingress]].
 
 ## Rationale
 Pending decision.
@@ -32,7 +32,7 @@ Planned values; verified when the component is implemented.
 |---|---|
 | Namespace | `kafka` |
 | Container port | AKHQ: 8080 · Kafdrop: 9000 |
-| Host access | [http://kafka-ui.localhost](http://kafka-ui.localhost) via [[Traefik]] |
+| Host access | [http://kafka-ui.localhost](http://kafka-ui.localhost) via [[Traefik - Ingress]] |
 | Connects to | [[Kafka (Strimzi)\|Kafka]] bootstrap service |
 
 ## Links

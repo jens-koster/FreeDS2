@@ -3,7 +3,7 @@ type: infrastructure
 status: decided
 tags: [techstack, infrastructure]
 ---
-# Helm
+# Helm - Package Manager
 
 > **FreeDS infrastructure** · Decided
 
@@ -25,9 +25,9 @@ None.
 | Setting | Value |
 |---|---|
 | Charts | One per component; FreeDS charts wrap upstream charts |
-| Releases | Managed by [[Helmfile]] |
+| Releases | Managed by [[Helmfile - Stack Deployment]] |
 
 ## Links
 - https://helm.sh
-- [[Helmfile]]
+- [[Helmfile - Stack Deployment]]
 - [[Tech Stack]]

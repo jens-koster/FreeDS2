@@ -3,7 +3,7 @@ type: infrastructure
 status: decided
 tags: [techstack, infrastructure]
 ---
-# Traefik
+# Traefik - Ingress
 
 > **FreeDS infrastructure** · Decided
 

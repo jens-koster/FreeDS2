@@ -11,8 +11,8 @@ tags: [techstack, plugin]
 PostgreSQL is an open-source relational database. CloudNativePG is a Kubernetes operator that runs and manages PostgreSQL clusters.
 
 ## Role in FreeDS
-- Database for services that need one (e.g. [[Airflow]] metadata, the Spark Hive metastore) and for labs.
-- Databases and users are declared in configuration; the operator creates them, with passwords from [[OpenBao]].
+- Database for services that need one (e.g. [[Airflow - Orchestration]] metadata, the Spark Hive metastore) and for labs.
+- Databases and users are declared in configuration; the operator creates them, with passwords from [[OpenBao - Vault]].
 
 ## Rationale
 - **PostgreSQL:** carried over from FreeDS1; the most widely used open-source database and required by several other components.
@@ -30,7 +30,7 @@ Planned values; verified when the component is implemented.
 | Container port | 5432 |
 | Host access | `localhost:5432` |
 | In cluster | `<cluster>-rw.postgres.svc.cluster.local:5432` (CloudNativePG read-write service) |
-| Credentials | Admin and per-plugin users in [[OpenBao]] at `freeds/<plugin>/` |
+| Credentials | Admin and per-plugin users in [[OpenBao - Vault]] at `freeds/<plugin>/` |
 | Storage | Persistent volume |
 
 ## Links

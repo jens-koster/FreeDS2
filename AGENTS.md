@@ -45,6 +45,8 @@ Obsidian vault written for humans.
 - Every component page states whether it is **FreeDS infrastructure** or a **plugin**, and whether the choice is decided or open.
 - Tech stack pages contain: general information, role in FreeDS, rationale, web UIs and configuration (namespace, ports, host access, in-cluster address, credentials location).
 - Every available GUI is a clickable link on the component's page, including GUIs that are separate plugins (e.g. Kafka UI is linked from the Kafka page). The Tech Stack page lists all UIs and host ports.
+- Tech stack pages that provide the same basic service are grouped in a folder under `wiki/Tech Stack/` (currently `Kubernetes/`, `Kafka/`, `Secrets/`).
+- Page names are `<Product> - <Description>` when the product name does not say what it does (e.g. `OpenBao - Vault.md`).
 - If a rationale or classification is unclear, ask the user instead of writing one.
 
 ## Project memory

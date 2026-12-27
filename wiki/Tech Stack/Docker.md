@@ -11,7 +11,7 @@ tags: [techstack, infrastructure]
 A container runtime: it runs applications in isolated containers built from images.
 
 ## Role in FreeDS
-- Runs the Kubernetes nodes: [[k3d]] starts each [[Kubernetes (k3s)|k3s]] node as a Docker container.
+- Runs the Kubernetes nodes: [[k3d - Local Cluster]] starts each [[Kubernetes (k3s)|k3s]] node as a Docker container.
 - Builds the custom FreeDS images (e.g. the Spark/Jupyter image).
 
 ## Rationale
@@ -26,7 +26,7 @@ None.
 | Setting | Value |
 |---|---|
 | Requirement | Docker Engine (Linux) or Docker Desktop/OrbStack (Mac) |
-| Used by | [[k3d]] nodes, image builds |
+| Used by | [[k3d - Local Cluster]] nodes, image builds |
 
 ## Links
 - https://www.docker.com

@@ -15,7 +15,7 @@ Runs every FreeDS service. Provides:
 - Service discovery: services reach each other by name through cluster DNS.
 - Configuration and secrets: ConfigMaps and Secrets injected into containers.
 - Persistent storage: volumes through the built-in local-path provisioner.
-- Ingress: [[Traefik]] is bundled.
+- Ingress: [[Traefik - Ingress]] is bundled.
 - LoadBalancer services: exposes non-web services (Postgres, Kafka) on host ports.
 
 ## Rationale
@@ -26,18 +26,18 @@ Runs every FreeDS service. Provides:
 - **k3s specifically:** small memory footprint, leaving resources for the data services, and it includes Traefik and a LoadBalancer implementation.
 
 ## Web UIs
-- Cluster UI: [[Headlamp]] at [http://headlamp.localhost](http://headlamp.localhost)
+- Cluster UI: [[Headlamp - Kubernetes UI]] at [http://headlamp.localhost](http://headlamp.localhost)
 
 ## Configuration
 Planned values; verified when the component is implemented.
 
 | Setting | Value |
 |---|---|
-| Distribution | k3s, created by [[k3d]] |
+| Distribution | k3s, created by [[k3d - Local Cluster]] |
 | Namespaces | One per component, named after it (e.g. `postgres`, `kafka`); Traefik in `kube-system` |
 | Service DNS | `<service>.<namespace>.svc.cluster.local` |
 | Storage | `local-path` storage class (k3s default) |
-| Ingress | [[Traefik]] |
+| Ingress | [[Traefik - Ingress]] |
 
 ## Links
 - https://kubernetes.io

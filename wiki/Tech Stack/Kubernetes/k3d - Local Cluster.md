@@ -3,7 +3,7 @@ type: infrastructure
 status: decided
 tags: [techstack, infrastructure]
 ---
-# k3d
+# k3d - Local Cluster
 
 > **FreeDS infrastructure** · Decided
 
@@ -12,7 +12,7 @@ A tool that runs [[Kubernetes (k3s)|k3s]] clusters inside [[Docker]] containers.
 
 ## Role in FreeDS
 - Creates and deletes the local FreeDS cluster.
-- Maps host ports to the cluster (web UIs via [[Traefik]], plus fixed ports for non-web services).
+- Maps host ports to the cluster (web UIs via [[Traefik - Ingress]], plus fixed ports for non-web services).
 - Provides a local image registry for custom FreeDS images.
 
 ## Rationale
@@ -35,7 +35,7 @@ Planned values; verified when the component is implemented.
 | Setting | Value |
 |---|---|
 | Cluster name | `freeds` |
-| Host port 80 | [[Traefik]] (all web UIs, S3 API, OpenBao API) |
+| Host port 80 | [[Traefik - Ingress]] (all web UIs, S3 API, OpenBao API) |
 | Host port 5432 | [[PostgreSQL (CloudNativePG)\|PostgreSQL]] |
 | Host port 9092 | [[Kafka (Strimzi)\|Kafka]] external listener |
 | Image registry | Local k3d registry; name and port not decided |
