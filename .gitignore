@@ -16,3 +16,11 @@ build/
 .idea/
 .vscode/
 .DS_Store
+
+# Agent-local settings
+.claude/settings.local.json
+
+# Obsidian
+wiki/.obsidian/workspace*.json
+wiki/.obsidian/cache
+wiki/.trash/

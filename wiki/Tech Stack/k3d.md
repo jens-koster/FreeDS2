@@ -1,0 +1,45 @@
+---
+type: infrastructure
+status: decided
+tags: [techstack, infrastructure]
+---
+# k3d
+
+> **FreeDS infrastructure** · Decided
+
+## What it is
+A tool that runs [[Kubernetes (k3s)|k3s]] clusters inside [[Docker]] containers.
+
+## Role in FreeDS
+- Creates and deletes the local FreeDS cluster.
+- Maps host ports to the cluster (web UIs via [[Traefik]], plus fixed ports for non-web services).
+- Provides a local image registry for custom FreeDS images.
+
+## Rationale
+- Only needs Docker, so it works on Linux and Mac.
+- A cluster is created or deleted with one command, which suits a lab that is rebuilt often.
+- Built-in local registry: custom images don't need a public registry.
+- Does not install anything on the host system, unlike running k3s directly.
+
+Alternatives considered:
+- **kind:** no ingress or LoadBalancer support out of the box.
+- **minikube:** heavier; often runs in a VM.
+- **k3s on the host:** Linux only and modifies the host system.
+
+## Web UIs
+None.
+
+## Configuration
+Planned values; verified when the component is implemented.
+
+| Setting | Value |
+|---|---|
+| Cluster name | `freeds` |
+| Host port 80 | [[Traefik]] (all web UIs, S3 API, OpenBao API) |
+| Host port 5432 | [[PostgreSQL (CloudNativePG)\|PostgreSQL]] |
+| Host port 9092 | [[Kafka (Strimzi)\|Kafka]] external listener |
+| Image registry | Local k3d registry; name and port not decided |
+
+## Links
+- https://k3d.io
+- [[Tech Stack]]
