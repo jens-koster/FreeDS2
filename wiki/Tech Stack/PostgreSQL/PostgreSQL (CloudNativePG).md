@@ -19,16 +19,16 @@ PostgreSQL is an open-source relational database. CloudNativePG is a Kubernetes 
 - **CloudNativePG:** declarative databases and users replace FreeDS1's custom provisioning code. Maintained CNCF project; avoids Bitnami charts.
 
 ## Web UIs
-None included.
+- pgAdmin: [http://pgadmin.localhost](http://pgadmin.localhost), provided by the separate plugin [[pgAdmin - Postgres UI]]
 
 ## Configuration
 Planned values; verified when the component is implemented.
 
 | Setting | Value |
 |---|---|
-| Namespace | `postgres` |
+| Namespace | `postgres` (operator and database cluster) |
 | Container port | 5432 |
-| Host access | `localhost:5432` |
+| Host access | `localhost:5432` (LoadBalancer service, k3d port mapping) |
 | In cluster | `<cluster>-rw.postgres.svc.cluster.local:5432` (CloudNativePG read-write service) |
 | Credentials | Admin and per-plugin users in [[OpenBao - Vault]] at `freeds/<plugin>/` |
 | Storage | Persistent volume |

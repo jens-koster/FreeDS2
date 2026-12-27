@@ -25,6 +25,7 @@ A plugin is a Helm chart (usually wrapping an upstream chart) plus FreeDS metada
 | Secrets sync | External Secrets Operator |
 | S3 | Object storage server (choice open, see decisions) |
 | Postgres | CloudNativePG operator |
+| pgAdmin | pgAdmin 4, Postgres web UI |
 | Kafka | Strimzi operator, KRaft mode, AKHQ/Kafdrop UI |
 | Spark | Spark on Kubernetes (operator vs native open, see decisions) |
 | Jupyter | Same image as Spark; runs the Spark driver in-cluster |
@@ -39,7 +40,7 @@ A stack is a named set of plugins, selected by Helmfile labels (e.g. `helmfile -
 - Web UIs are exposed through the Traefik ingress on `<service>.localhost`; browsers resolve `*.localhost` to 127.0.0.1, so no hosts-file edits and no UI port allocation.
 - Traefik listens on host port 80. The S3 API (`s3-api.localhost`) and OpenBao API (`openbao.localhost`) also go through it.
 - Non-HTTP services get standard host ports via k3d port mappings: Postgres 5432, Kafka 9092 (external listener).
-- Namespaces: one per component, named after it; Traefik in `kube-system`.
+- Namespaces: one per component, named after it; Traefik in `kube-system`. Operators run in their component's namespace (e.g. CloudNativePG in `postgres`). Web UI plugins run in the namespace of the component they serve.
 
 ## Configuration and secrets
 - Non-secret configuration: ConfigMaps, injected with `envFrom`.
@@ -53,4 +54,4 @@ A stack is a named set of plugins, selected by Helmfile labels (e.g. `helmfile -
 - Per-plugin S3 buckets and users are created by a Helm hook Job; keys are stored in OpenBao.
 
 ## Bootstrap
-`freeds init` creates the k3d cluster, deploys and initialises OpenBao, and deploys External Secrets Operator before any other plugin.
+`freeds init` checks that `docker`, `k3d`, `helm`, `helmfile` and `kubectl` are installed (it does not install them), creates the k3d cluster, deploys and initialises OpenBao, and deploys External Secrets Operator before any other plugin.

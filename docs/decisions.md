@@ -19,7 +19,11 @@ Current decisions only. Edit in place when a decision changes.
 | Web UI URLs | `http://<name>.localhost` via Traefik on host port 80 | One port for all UIs, no hosts-file edits. |
 | Host ports for non-web services | Standard ports: Postgres 5432, Kafka 9092 | Familiar defaults for host tools. |
 | Namespaces | One per component, named after it; Traefik stays in `kube-system` | Clear separation per component. |
-| Postgres | CloudNativePG | Declarative databases and roles. |
+| Postgres | CloudNativePG; operator and database cluster both in namespace `postgres` | Declarative databases and roles; one namespace per component. |
+| Postgres web UI | pgAdmin 4 (official `dpage/pgadmin4` image), separate plugin in namespace `postgres` | Official PostgreSQL admin tool; server dashboard for troubleshooting (sessions, locks, activity); server pre-registered via `servers.json`. |
+| Plugin web UIs | Separate plugins, deployed in the namespace of the component they serve | Optional; can be started independently. |
+| CLI prerequisites | `freeds` checks that `docker`, `k3d`, `helm`, `helmfile`, `kubectl` are installed; it does not install them | Installation is OS-specific; keep the CLI thin. |
+| First milestone | FreeDS infrastructure plus the Postgres and pgAdmin plugins | Start minimal; see `docs/design/implementation-plan.md`. |
 | Kafka | Strimzi, KRaft mode | Declarative topics and users. |
 | Airflow | Official Apache Airflow chart, KubernetesExecutor | Removes Docker-in-Docker and the Celery/Redis requirement. |
 | Spark driver | Runs in-cluster (Jupyter pod on the Spark image) | Avoids host/cluster version and networking mismatches. |

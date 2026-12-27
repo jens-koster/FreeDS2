@@ -1,6 +1,6 @@
 # Tech Stack
 
-One page per component. Components that provide the same basic service are grouped in a folder: **Kubernetes**, **Kafka**, **Secrets**. Page names carry a short description when the product name does not say what it does (e.g. *OpenBao - Vault*). Each page states whether the component is **FreeDS infrastructure** or a **plugin**, and whether the choice is **decided** or **open**.
+One page per component. Components that provide the same basic service are grouped in a folder: **Kubernetes**, **Kafka**, **PostgreSQL**, **Secrets**. Page names carry a short description when the product name does not say what it does (e.g. *OpenBao - Vault*). Each page states whether the component is **FreeDS infrastructure** or a **plugin**, and whether the choice is **decided** or **open**.
 
 ## FreeDS infrastructure
 | Component | Purpose | Status |
@@ -21,6 +21,7 @@ One page per component. Components that provide the same basic service are group
 |---|---|---|
 | [[S3 Object Storage]] | Shared data storage | Open: server not chosen |
 | [[PostgreSQL (CloudNativePG)]] | Relational database | Decided |
+| [[pgAdmin - Postgres UI]] | Web UI for PostgreSQL | Decided |
 | [[Kafka (Strimzi)]] | Event streaming | Decided |
 | [[Kafka UI]] | Web UI for Kafka | Open: tool not chosen |
 | [[Spark]] | Distributed data processing | Open: deployment mode not chosen |
@@ -35,6 +36,7 @@ All web UIs are served by [[Traefik - Ingress]] on port 80 at `http://<name>.loc
 | Headlamp | [http://headlamp.localhost](http://headlamp.localhost) | [[Headlamp - Kubernetes UI]] (infrastructure) |
 | OpenBao | [http://openbao.localhost/ui](http://openbao.localhost/ui) | [[OpenBao - Vault]] (infrastructure) |
 | Traefik dashboard | [http://traefik.localhost](http://traefik.localhost) | [[Traefik - Ingress]] (infrastructure) |
+| pgAdmin | [http://pgadmin.localhost](http://pgadmin.localhost) | [[pgAdmin - Postgres UI]] (plugin) |
 | S3 console | [http://s3.localhost](http://s3.localhost) | [[S3 Object Storage]] (plugin) |
 | Kafka UI | [http://kafka-ui.localhost](http://kafka-ui.localhost) | [[Kafka UI]] (plugin) |
 | Spark UI | [http://spark.localhost](http://spark.localhost) | [[Spark]] (plugin) |
