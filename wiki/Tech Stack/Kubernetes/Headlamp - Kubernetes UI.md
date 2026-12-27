@@ -21,13 +21,13 @@ Runs in the cluster and is reachable through [[Traefik - Ingress]]. Shows what i
 - Headlamp: [http://headlamp.localhost](http://headlamp.localhost)
 
 ## Configuration
-Planned values; verified when the component is implemented.
-
 | Setting | Value |
 |---|---|
 | Namespace | `headlamp` |
 | Container port | 4466 |
 | Host access | [http://headlamp.localhost](http://headlamp.localhost) via [[Traefik - Ingress]] |
+| Chart | `headlamp/headlamp` 0.47.0 |
+| Login | Token for service account `headlamp-admin` (cluster-admin): `freeds token` |
 
 ## Links
 - https://headlamp.dev

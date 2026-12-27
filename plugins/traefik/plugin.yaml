@@ -1,0 +1,7 @@
+# Bundled with k3s (no helmfile release); customised by cluster/traefik-config.yaml in `freeds init`.
+name: traefik
+description: Ingress for all web UIs on http://<name>.localhost (bundled with k3s)
+namespace: kube-system
+infra: true
+uis:
+  - {name: Traefik, url: "http://traefik.localhost/dashboard/"}

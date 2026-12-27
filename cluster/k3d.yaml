@@ -1,0 +1,12 @@
+# FreeDS local cluster: one k3s server; Traefik on host port 80, Postgres on 5432.
+apiVersion: k3d.io/v1alpha5
+kind: Simple
+metadata:
+  name: freeds
+servers: 1
+agents: 0
+ports:
+  - port: 80:80
+    nodeFilters: [loadbalancer]
+  - port: 5432:5432
+    nodeFilters: [loadbalancer]

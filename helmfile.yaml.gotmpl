@@ -1,0 +1,77 @@
+# FreeDS releases. Every release carries `plugin=<name>`; infrastructure also `tier=infra`.
+# The freeds CLI selects releases by plugin label; stacks are defined in plugins/*/plugin.yaml.
+repositories:
+  - name: openbao
+    url: https://openbao.github.io/openbao-helm
+  - name: external-secrets
+    url: https://charts.external-secrets.io
+  - name: headlamp
+    url: https://kubernetes-sigs.github.io/headlamp/
+  - name: cnpg
+    url: https://cloudnative-pg.github.io/charts
+  - name: runix
+    url: https://helm.runix.net
+
+helmDefaults:
+  wait: true
+  timeout: 600
+  createNamespace: true
+
+releases:
+  # --- infrastructure ---
+  - name: openbao
+    namespace: openbao
+    chart: openbao/openbao
+    version: 0.30.9
+    values: [plugins/openbao/values.yaml]
+    labels: {plugin: openbao, tier: infra}
+    wait: false   # not ready until initialised; freeds init bootstraps it
+
+  - name: external-secrets
+    namespace: external-secrets
+    chart: external-secrets/external-secrets
+    version: 3.0.0
+    values: [plugins/external-secrets/values.yaml]
+    labels: {plugin: external-secrets, tier: infra}
+
+  - name: headlamp
+    namespace: headlamp
+    chart: headlamp/headlamp
+    version: 0.47.0
+    values: [plugins/headlamp/values.yaml]
+    labels: {plugin: headlamp, tier: infra}
+
+  # --- postgres plugin ---
+  - name: cnpg
+    namespace: postgres
+    chart: cnpg/cloudnative-pg
+    version: 0.30.0
+    values: [plugins/postgres/operator.yaml]
+    labels: {plugin: postgres}
+
+  - name: postgres-secrets
+    namespace: postgres
+    chart: ./charts/plugin-secrets
+    values: [plugins/postgres/secrets.yaml]
+    labels: {plugin: postgres}
+
+  - name: postgres
+    namespace: postgres
+    chart: ./plugins/postgres/chart
+    labels: {plugin: postgres}
+    needs: [postgres/cnpg, postgres/postgres-secrets]
+
+  # --- pgadmin plugin ---
+  - name: pgadmin-secrets
+    namespace: postgres
+    chart: ./charts/plugin-secrets
+    values: [plugins/pgadmin/secrets.yaml]
+    labels: {plugin: pgadmin}
+
+  - name: pgadmin
+    namespace: postgres
+    chart: runix/pgadmin4
+    version: 1.72.0
+    values: [plugins/pgadmin/values.yaml]
+    labels: {plugin: pgadmin}
+    needs: [postgres/pgadmin-secrets, postgres/postgres]

@@ -23,14 +23,14 @@ A Kubernetes operator that copies secrets from an external store (OpenBao, Vault
 None.
 
 ## Configuration
-Planned values; verified when the component is implemented.
-
 | Setting | Value |
 |---|---|
 | Namespace | `external-secrets` |
-| Secret store | Cluster-wide store pointing at [[OpenBao - Vault]] |
+| Chart | `external-secrets/external-secrets` 3.0.0 |
+| Secret store | One `SecretStore` per plugin (`openbao-<plugin>`), logging in to [[OpenBao - Vault]] with the plugin's service account and role; access limited to `freeds/<plugin>/` |
 | Output | Kubernetes Secrets in each plugin's namespace |
-| Password generation | Password generator, pushed to OpenBao |
+| Password generation | `Password` generator + `PushSecret` (`updatePolicy: IfNotExists`): generated once, never overwritten |
+| Shared chart | `charts/plugin-secrets` (service account, SecretStore, generated passwords) |
 
 ## Links
 - https://external-secrets.io

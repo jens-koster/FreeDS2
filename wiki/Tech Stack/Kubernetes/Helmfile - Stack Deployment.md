@@ -12,7 +12,7 @@ A declarative file describing a set of [[Helm - Package Manager]] releases, thei
 
 ## Role in FreeDS
 - Defines every component as a release.
-- Stacks are labels: `helmfile -l stack=spark apply` starts the Spark stack.
+- Releases carry a `plugin=<name>` label; `freeds up <stack>` expands a stack to `helmfile sync -l plugin=<a> -l plugin=<b>`.
 - Start order is declared with `needs:` (e.g. OpenBao before anything using secrets).
 
 ## Rationale
@@ -26,7 +26,10 @@ None.
 ## Configuration
 | Setting | Value |
 |---|---|
-| Stack selection | Release label `stack=<name>` |
+| File | `helmfile.yaml.gotmpl` in the repo root |
+| Release labels | `plugin=<name>` on every release; `tier=infra` on infrastructure |
+| Stack selection | Stacks are defined in `plugins/<name>/plugin.yaml`; the [[freeds CLI]] expands them to `-l plugin=<name>` selectors |
+| Command | `helmfile sync` (no helm-diff plugin needed) |
 | Ordering | `needs:` between releases |
 | Infrastructure | Always deployed, regardless of stack |
 

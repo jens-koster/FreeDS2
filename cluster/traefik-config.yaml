@@ -1,0 +1,13 @@
+# Customises the Traefik bundled with k3s: dashboard on http://traefik.localhost.
+apiVersion: helm.cattle.io/v1
+kind: HelmChartConfig
+metadata:
+  name: traefik
+  namespace: kube-system
+spec:
+  valuesContent: |-
+    ingressRoute:
+      dashboard:
+        enabled: true
+        matchRule: Host(`traefik.localhost`)
+        entryPoints: ["web"]

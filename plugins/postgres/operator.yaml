@@ -1,0 +1,3 @@
+# CloudNativePG operator, installed in the postgres namespace; chart defaults otherwise.
+crds:
+  create: true

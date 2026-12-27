@@ -19,17 +19,17 @@ Exposes every web UI at `http://<service>.localhost` (e.g. `spark.localhost`, `a
 - **Bundled with k3s**, so no extra installation.
 
 ## Web UIs
-- Traefik dashboard: [http://traefik.localhost](http://traefik.localhost)
+- Traefik dashboard: [http://traefik.localhost/dashboard/](http://traefik.localhost/dashboard/)
 
 ## Configuration
-Planned values; verified when the component is implemented.
-
 | Setting | Value |
 |---|---|
 | Namespace | `kube-system` (k3s default) |
 | Host port | 80 |
 | URL convention | `http://<name>.localhost` |
 | Routes | See the web UI table in [[Tech Stack]] |
+| Installed by | k3s (bundled chart), customised by `cluster/traefik-config.yaml` (HelmChartConfig) |
+| Dashboard | IngressRoute on `traefik.localhost`, entry point `web` |
 
 ## Links
 - https://traefik.io

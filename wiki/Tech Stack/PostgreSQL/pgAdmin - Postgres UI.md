@@ -24,15 +24,15 @@ pgAdmin 4 is the official web-based administration tool for PostgreSQL.
 - pgAdmin: [http://pgadmin.localhost](http://pgadmin.localhost)
 
 ## Configuration
-Planned values; verified when the component is implemented.
-
 | Setting | Value |
 |---|---|
 | Namespace | `postgres` |
+| Chart | `runix/pgadmin4` 1.72.0 (pgAdmin 9.19) |
 | Container port | 80 |
 | Host access | [http://pgadmin.localhost](http://pgadmin.localhost) via [[Traefik - Ingress]] |
 | Connects to | [[PostgreSQL (CloudNativePG)\|PostgreSQL]] read-write service |
-| Credentials | Login in [[OpenBao - Vault]] at `freeds/pgadmin/` |
+| Login | `admin@freeds.localhost`, password in [[OpenBao - Vault]] at `freeds/pgadmin/login` (`freeds creds pgadmin`) |
+| Server login | User `postgres`, password from `freeds creds postgres` (pgAdmin cannot pre-load passwords) |
 | Server registration | `servers.json` |
 | Depends on | [[PostgreSQL (CloudNativePG)\|PostgreSQL]] |
 

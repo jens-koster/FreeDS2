@@ -1,0 +1,43 @@
+# OpenBao: single Raft node, static auto-unseal from a key in a Kubernetes Secret (lab shortcut).
+injector:
+  enabled: false
+ui:
+  enabled: true
+server:
+  ha:
+    enabled: true
+    replicas: 1
+    raft:
+      enabled: true
+      setNodeId: true
+      config: |
+        ui = true
+        listener "tcp" {
+          tls_disable = 1
+          address = "[::]:8200"
+          cluster_address = "[::]:8201"
+        }
+        storage "raft" {
+          path = "/openbao/data"
+        }
+        seal "static" {
+          current_key_id = "freeds-1"
+          current_key    = "file:///openbao/unseal/key"
+        }
+        service_registration "kubernetes" {}
+  dataStorage:
+    size: 1Gi
+  volumes:
+    - name: unseal
+      secret:
+        secretName: openbao-unseal-key
+  volumeMounts:
+    - name: unseal
+      mountPath: /openbao/unseal
+      readOnly: true
+  ingress:
+    enabled: true
+    ingressClassName: traefik
+    hosts:
+      - host: openbao.localhost
+        paths: []

@@ -28,6 +28,13 @@ One page per component. Components that provide the same basic service are group
 | [[Jupyter - Notebooks]] | Notebooks running against Spark | Decided |
 | [[Airflow - Orchestration]] | Workflow orchestration | Decided |
 
+## Stacks
+| Stack | Plugins |
+|---|---|
+| `database` | [[PostgreSQL (CloudNativePG)]], [[pgAdmin - Postgres UI]] |
+
+Start with `freeds up <stack>`; see [[freeds CLI]].
+
 ## Web UIs
 All web UIs are served by [[Traefik - Ingress]] on port 80 at `http://<name>.localhost`.
 
@@ -35,7 +42,7 @@ All web UIs are served by [[Traefik - Ingress]] on port 80 at `http://<name>.loc
 |---|---|---|
 | Headlamp | [http://headlamp.localhost](http://headlamp.localhost) | [[Headlamp - Kubernetes UI]] (infrastructure) |
 | OpenBao | [http://openbao.localhost/ui](http://openbao.localhost/ui) | [[OpenBao - Vault]] (infrastructure) |
-| Traefik dashboard | [http://traefik.localhost](http://traefik.localhost) | [[Traefik - Ingress]] (infrastructure) |
+| Traefik dashboard | [http://traefik.localhost/dashboard/](http://traefik.localhost/dashboard/) | [[Traefik - Ingress]] (infrastructure) |
 | pgAdmin | [http://pgadmin.localhost](http://pgadmin.localhost) | [[pgAdmin - Postgres UI]] (plugin) |
 | S3 console | [http://s3.localhost](http://s3.localhost) | [[S3 Object Storage]] (plugin) |
 | Kafka UI | [http://kafka-ui.localhost](http://kafka-ui.localhost) | [[Kafka UI]] (plugin) |

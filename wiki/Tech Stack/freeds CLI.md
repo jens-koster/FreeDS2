@@ -11,6 +11,7 @@ tags: [techstack, infrastructure]
 The FreeDS command-line tool, written in Python.
 
 ## Role in FreeDS
+- Checks that `docker`, `k3d`, `kubectl`, `helm`, `helmfile` are installed and prints install commands for missing ones (pacman/yay on Arch, brew on macOS, docs links otherwise).
 - Creates the cluster with [[k3d - Local Cluster]].
 - Bootstraps FreeDS: deploys and initialises [[OpenBao - Vault]] and [[External Secrets Operator - Secret Sync]] before anything else (`freeds init`).
 - Starts and stops stacks through [[Helmfile - Stack Deployment]].
@@ -28,6 +29,9 @@ None. The CLI lists the URLs of running web UIs.
 |---|---|
 | Language | Python (typer) |
 | Wraps | [[k3d - Local Cluster]], [[Helmfile - Stack Deployment]], OpenBao bootstrap |
+| Run | `uv run freeds <command>` in the repo |
+| Commands | `check`, `init`, `up`, `down`, `list`, `status`, `ui`, `creds`, `token`, `destroy` |
+| Plugin metadata | `plugins/<name>/plugin.yaml`: namespace, infra flag, needs, stacks, UIs, secrets service account |
 
 ## Links
 - [[Tech Stack]]

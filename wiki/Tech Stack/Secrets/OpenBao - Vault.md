@@ -27,7 +27,8 @@ FreeDS runs OpenBao with lab shortcuts:
 | FreeDS | Production |
 |---|---|
 | Single replica | 3+ replicas, Raft HA |
-| Auto-unseal key in a file on the same disk | Cloud KMS or HSM auto-unseal |
+| Static auto-unseal key in a Kubernetes Secret in the same cluster | Cloud KMS or HSM auto-unseal |
+| Root token and recovery key in a Kubernetes Secret (`openbao-root-token`) | Root token revoked after setup; recovery keys split among operators |
 | TLS disabled | TLS everywhere |
 | Very long leases | Short leases, rotation, dynamic credentials |
 | No audit log | Audit logging |
@@ -36,17 +37,20 @@ FreeDS runs OpenBao with lab shortcuts:
 - OpenBao UI: [http://openbao.localhost/ui](http://openbao.localhost/ui)
 
 ## Configuration
-Planned values; verified when the component is implemented.
-
 | Setting | Value |
 |---|---|
 | Namespace | `openbao` |
 | Container port | 8200 (API and UI) |
 | Host access | [http://openbao.localhost](http://openbao.localhost) via [[Traefik - Ingress]] |
-| Storage | Raft, on a persistent volume |
-| Unseal | Auto-unseal, key file on the same volume |
+| Chart | `openbao/openbao` 0.30.9 (OpenBao 2.7) |
+| In cluster | `http://openbao.openbao.svc:8200` |
+| Storage | Raft, single node, 1Gi persistent volume |
+| Unseal | Static seal (`seal "static"`), 32-byte hex key from Secret `openbao-unseal-key` mounted at `/openbao/unseal/key` |
+| Root token | Secret `openbao-root-token` in `openbao`; `freeds creds openbao` |
 | Auth for services | Kubernetes auth method |
-| Secret paths | `freeds/<plugin>/...`, one policy per plugin |
+| Secret paths | KV v2 mount `freeds`, `freeds/<plugin>/...` |
+| Per plugin | Policy `freeds-<plugin>` and Kubernetes auth role `<plugin>`, created by `freeds up` |
+| Bootstrap | `freeds init`, running `bao` inside the pod via `kubectl exec` |
 
 ## Links
 - https://openbao.org

@@ -1,0 +1,4 @@
+instances: 1
+storageSize: 5Gi
+database: freeds
+owner: freeds

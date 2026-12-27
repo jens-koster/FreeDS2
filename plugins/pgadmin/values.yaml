@@ -1,0 +1,33 @@
+# pgAdmin 4 (runix chart, official dpage/pgadmin4 image).
+# Login: admin@freeds.localhost, password from OpenBao freeds/pgadmin/login (`freeds creds pgadmin`).
+existingSecret: pgadmin-login
+secretKeys:
+  pgadminPasswordKey: password
+env:
+  email: admin@freeds.localhost
+  variables:
+    - name: PGADMIN_CONFIG_ALLOW_SPECIAL_EMAIL_DOMAINS
+      value: "['localhost']"
+    - name: PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED
+      value: "False"
+serverDefinitions:
+  enabled: true
+  servers:
+    freeds:
+      Name: FreeDS
+      Group: Servers
+      Host: postgres-rw.postgres.svc
+      Port: 5432
+      MaintenanceDB: postgres
+      Username: postgres
+      SSLMode: prefer
+persistentVolume:
+  size: 1Gi
+ingress:
+  enabled: true
+  ingressClassName: traefik
+  hosts:
+    - host: pgadmin.localhost
+      paths:
+        - path: /
+          pathType: Prefix

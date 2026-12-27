@@ -30,14 +30,14 @@ Alternatives considered:
 None.
 
 ## Configuration
-Planned values; verified when the component is implemented.
-
 | Setting | Value |
 |---|---|
-| Cluster name | `freeds` |
+| Cluster name | `freeds` (kube context `k3d-freeds`) |
+| Config file | `cluster/k3d.yaml` |
+| Nodes | 1 server, 0 agents |
 | Host port 80 | [[Traefik - Ingress]] (all web UIs, S3 API, OpenBao API) |
-| Host port 5432 | [[PostgreSQL (CloudNativePG)\|PostgreSQL]] |
-| Host port 9092 | [[Kafka (Strimzi)\|Kafka]] external listener |
+| Host port 5432 | [[PostgreSQL (CloudNativePG)\|PostgreSQL]] (LoadBalancer service via k3s ServiceLB) |
+| Host port 9092 | [[Kafka (Strimzi)\|Kafka]] external listener (planned) |
 | Image registry | Local k3d registry; name and port not decided |
 
 ## Links

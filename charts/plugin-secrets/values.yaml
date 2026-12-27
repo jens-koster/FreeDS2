@@ -1,0 +1,13 @@
+# plugin: plugin name; OpenBao role and secret path prefix freeds/<plugin>/
+plugin: ""
+# serviceAccount: service account the SecretStore logs in with (bound to the OpenBao role)
+serviceAccount: ""
+openbao:
+  server: http://openbao.openbao.svc:8200
+  mount: freeds
+# passwords: generated once, pushed to OpenBao at freeds/<plugin>/<name>, synced to secretName.
+# With `username` the Secret is kubernetes.io/basic-auth (username + password), else Opaque (password).
+passwords: []
+#  - name: admin
+#    secretName: postgres-superuser
+#    username: postgres

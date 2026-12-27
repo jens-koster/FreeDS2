@@ -23,7 +23,10 @@ Current decisions only. Edit in place when a decision changes.
 | Postgres web UI | pgAdmin 4 (official `dpage/pgadmin4` image), separate plugin in namespace `postgres` | Official PostgreSQL admin tool; server dashboard for troubleshooting (sessions, locks, activity); server pre-registered via `servers.json`. |
 | Plugin web UIs | Separate plugins, deployed in the namespace of the component they serve | Optional; can be started independently. |
 | CLI prerequisites | `freeds` checks that `docker`, `k3d`, `helm`, `helmfile`, `kubectl` are installed; it does not install them | Installation is OS-specific; keep the CLI thin. |
-| First milestone | FreeDS infrastructure plus the Postgres and pgAdmin plugins | Start minimal; see `docs/design/implementation-plan.md`. |
+| Plugin metadata and stacks | `plugins/<name>/plugin.yaml`; stacks declared there, expanded by the CLI into `plugin=<name>` helmfile selectors | One place per plugin; a plugin can be in several stacks. |
+| Secret access per plugin | Namespaced `SecretStore` per plugin with its own OpenBao role and policy | Each plugin reads only `freeds/<plugin>/`, matching the one-policy-per-plugin rule. |
+| OpenBao unseal | Static seal, key in a Kubernetes Secret; root token in a Kubernetes Secret | Lab shortcut; survives restarts without manual unseal. Production practice in the OpenBao wiki page. |
+| Chart versions | Pinned in `helmfile.yaml.gotmpl` | Reproducible installs. |
 | Kafka | Strimzi, KRaft mode | Declarative topics and users. |
 | Airflow | Official Apache Airflow chart, KubernetesExecutor | Removes Docker-in-Docker and the Celery/Redis requirement. |
 | Spark driver | Runs in-cluster (Jupyter pod on the Spark image) | Avoids host/cluster version and networking mismatches. |

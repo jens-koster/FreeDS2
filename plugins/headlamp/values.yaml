@@ -1,0 +1,15 @@
+# Headlamp with a cluster-admin service account; `freeds token` issues a login token for it.
+serviceAccount:
+  create: true
+  name: headlamp-admin
+clusterRoleBinding:
+  create: true
+  clusterRoleName: cluster-admin
+ingress:
+  enabled: true
+  ingressClassName: traefik
+  hosts:
+    - host: headlamp.localhost
+      paths:
+        - path: /
+          type: Prefix

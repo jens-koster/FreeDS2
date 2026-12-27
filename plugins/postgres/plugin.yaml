@@ -1,0 +1,8 @@
+name: postgres
+description: PostgreSQL (CloudNativePG); host access localhost:5432
+namespace: postgres
+stacks: [database]
+secrets:
+  serviceAccount: postgres-secrets
+ready:
+  - {resource: cluster.postgresql.cnpg.io/postgres, for: condition=Ready}

@@ -1,0 +1,4 @@
+name: external-secrets
+description: External Secrets Operator, syncs OpenBao secrets into Kubernetes Secrets
+namespace: external-secrets
+infra: true

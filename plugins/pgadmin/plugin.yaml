@@ -1,0 +1,11 @@
+name: pgadmin
+description: pgAdmin 4, web UI for PostgreSQL
+namespace: postgres
+needs: [postgres]
+stacks: [database]
+secrets:
+  serviceAccount: pgadmin-secrets
+uis:
+  - {name: pgAdmin, url: "http://pgadmin.localhost"}
+ready:
+  - {resource: deployment/pgadmin-pgadmin4, for: condition=Available}

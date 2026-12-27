@@ -1,0 +1,5 @@
+apiVersion: v2
+name: plugin-secrets
+description: Per-plugin OpenBao access and generated credentials (generated -> OpenBao -> Kubernetes Secret)
+type: application
+version: 0.1.0

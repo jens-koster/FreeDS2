@@ -14,6 +14,12 @@ Repository: `github.com/jens-koster/FreeDS2` (public, GPL-3.0), default branch `
 ## Where things live
 | Path | Content |
 |---|---|
+| `src/freeds/` | The `freeds` CLI (Python). |
+| `tests/` | pytest; `-m integration` runs end to end on a real k3d cluster. |
+| `helmfile.yaml.gotmpl` | All Helm releases, labelled `plugin=<name>`. |
+| `plugins/<name>/` | Plugin metadata (`plugin.yaml`), values and FreeDS charts. |
+| `charts/` | Shared FreeDS charts (e.g. `plugin-secrets`). |
+| `cluster/` | k3d cluster config and Traefik customisation. |
 | `docs/architecture.md` | Current architecture. |
 | `docs/decisions.md` | Current decisions and open questions. |
 | `docs/design/` | Design documents for individual components. |

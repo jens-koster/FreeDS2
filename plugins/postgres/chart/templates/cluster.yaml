@@ -1,0 +1,27 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: postgres
+spec:
+  instances: {{ .Values.instances }}
+  storage:
+    size: {{ .Values.storageSize }}
+  enableSuperuserAccess: true
+  superuserSecret:
+    name: postgres-superuser
+  bootstrap:
+    initdb:
+      database: {{ .Values.database }}
+      owner: {{ .Values.owner }}
+      secret:
+        name: postgres-freeds
+  managed:
+    services:
+      additional:
+        # host access on localhost:5432 via k3s ServiceLB and the k3d port mapping
+        - selectorType: rw
+          serviceTemplate:
+            metadata:
+              name: postgres-lb
+            spec:
+              type: LoadBalancer

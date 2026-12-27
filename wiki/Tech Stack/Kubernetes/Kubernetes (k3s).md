@@ -29,8 +29,6 @@ Runs every FreeDS service. Provides:
 - Cluster UI: [[Headlamp - Kubernetes UI]] at [http://headlamp.localhost](http://headlamp.localhost)
 
 ## Configuration
-Planned values; verified when the component is implemented.
-
 | Setting | Value |
 |---|---|
 | Distribution | k3s, created by [[k3d - Local Cluster]] |

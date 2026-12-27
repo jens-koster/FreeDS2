@@ -1,0 +1,6 @@
+name: openbao
+description: Secret store (OpenBao), source of truth for all credentials
+namespace: openbao
+infra: true
+uis:
+  - {name: OpenBao, url: "http://openbao.localhost/ui"}

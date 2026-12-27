@@ -1,0 +1,6 @@
+name: headlamp
+description: Kubernetes web UI (log in with `freeds token`)
+namespace: headlamp
+infra: true
+uis:
+  - {name: Headlamp, url: "http://headlamp.localhost"}

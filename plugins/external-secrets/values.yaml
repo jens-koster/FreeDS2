@@ -1,0 +1,2 @@
+# External Secrets Operator: chart defaults (CRDs included).
+installCRDs: true
